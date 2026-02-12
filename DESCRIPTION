@@ -1,5 +1,5 @@
 Package: mktnewsie
-Title: What the Package Does (One Line, Title Case)
+Title: Access agricultural market news information from USDA
 Version: 0.0.0.9000
 Authors@R: 
     person("Tristan", "Hanon", , "tristan.hanon@usda.gov", role = c("aut", "cre"),
@@ -9,3 +9,8 @@ License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.2
+Imports: 
+    askpass,
+    cli,
+    httr2,
+    magrittr

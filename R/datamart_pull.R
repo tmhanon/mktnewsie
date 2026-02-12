@@ -1,0 +1,46 @@
+#' Pull data from the Datamart API
+#'
+#' Pulls data from the Datamart API.
+#'
+#' @param slugid A numeric. The slug ID for the desired report.
+#' @param section A character. Where relevant, the section name for the desired
+#'  report. Not all reports have section names, so the default value is `NULL`.
+#' @param lastReports A numeric. A query parameter that controls the number of
+#'  reports that are pulled. Equal to 1 by default to avoid large pulls.
+#'
+#' @returns A tibble.
+#'
+#' @export
+#'
+#' @examples
+#' \dontrun{
+#' datamart_pull(2993, "Butter Prices and Sales")
+#' }
+datamart_pull <- function(slugid,
+                          section = NULL,
+                          lastReports = 1) {
+
+  # First identify the base URL for the Datamart/LMPR API
+  base_url <- "https://mpr.datamart.ams.usda.gov/services/v1.1/reports"
+
+  # URL Encode Section Name
+  if (!is.null(section)) {
+    section <- URLencode(section)
+  }
+
+  # Next, define the API request (whether or not section is specified)
+  req <- base_url |>
+    httr2::request() |>
+    httr2::req_url_path_append(slugid, section) |>
+    httr2::req_url_query(lastReports = lastReports)
+
+  # Perform the API call and convert the response to JSON format
+  resp <- req |>
+    httr2::req_perform()
+
+  data <- resp |>
+    httr2::resp_body_json(simplifyVector = TRUE) |>
+    purrr::pluck("results") |>
+    tibble::as_tibble()
+
+}
