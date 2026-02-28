@@ -29,7 +29,7 @@ mmn_pull <- function(
 
   # URL Encode Section Name
   if (!is.null(section)) {
-    section <- URLencode(section)
+    section <- utils::URLencode(section)
   }
 
   req <- base_url %>%

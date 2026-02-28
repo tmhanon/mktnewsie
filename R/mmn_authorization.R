@@ -12,7 +12,7 @@
 #'
 #' @export
 #'
-#' @name mmn_key
+#' @name mmn_authorization
 #'
 #' @examples
 #' \dontrun{

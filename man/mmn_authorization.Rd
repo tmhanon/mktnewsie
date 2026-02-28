@@ -4,23 +4,29 @@
 \alias{mmn_authorization}
 \alias{set_mmn_key}
 \alias{get_mmn_key}
-\title{Set and retrieve a MyMarketNews API key}
+\title{Set and retrieve your My Market News API key}
 \usage{
 set_mmn_key(MMN_API_KEY = NULL)
 
 get_mmn_key()
 }
 \arguments{
-\item{MMN_API_KEY}{A character. Your MyMarketNews API key}
+\item{MMN_API_KEY}{A character. The API key associated with your My Market News account.}
 }
 \description{
-Set your MyMarketNews API key and retrieve it for use in API pulls.
-Registering an account with MyMarketNews and obtaining an API key is free.
-Visit \url{https://mymarketnews.ams.usda.gov/mymarketnews-api/authentication}
-for more information.
+Set your My Market News key and retrieve them for use in API pulls. In order
+to access the My Market News API, you must have a registed account. Visit
+\url{https://mymarketnews.ams.usda.gov/} and click the Login button at the top
+of the page. Visit \url{https://mymarketnews.ams.usda.gov/mymarketnews-api/authentication}
+for more information and detailed instructions on setting up your account
+and retrieving your API key.
 }
 \examples{
 \dontrun{
-set_mmn_key("your_mmn_key")
+# Set your MMN API key
+set_mmn_key("<your MMN key>")
+
+# Retrieve MMN key
+get_mmn_key() # Will return an error if not set.
 }
 }

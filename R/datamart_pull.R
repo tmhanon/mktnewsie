@@ -25,12 +25,13 @@ datamart_pull <- function(slugid,
 
   # URL Encode Section Name
   if (!is.null(section)) {
-    section <- URLencode(section)
+    section <- utils::URLencode(section)
   }
 
   # Next, define the API request (whether or not section is specified)
   req <- base_url |>
     httr2::request() |>
+    httr2::req_user_agent("mktnewsie (https://github.com/tmhanon/mktnewsie)") |>
     httr2::req_url_path_append(slugid, section) |>
     httr2::req_url_query(lastReports = lastReports)
 
