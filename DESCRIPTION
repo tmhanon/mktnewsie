@@ -1,6 +1,7 @@
 Package: mktnewsie
 Title: Access agricultural market news information from USDA
 Version: 0.0.0.9000
+Date: 2026-08-19
 Authors@R: 
     person("Tristan", "Hanon", , "tristan.hanon@usda.gov", role = c("aut", "cre"),
            comment = c(ORCID = "0009-0000-3684-9717"))
@@ -12,10 +13,12 @@ RoxygenNote: 7.3.2
 Imports: 
     askpass,
     cli,
+    dplyr,
     httr2,
     lifecycle,
     magrittr,
     purrr,
+    rlang,
     tibble
 Suggests: 
     testthat (>= 3.0.0)
